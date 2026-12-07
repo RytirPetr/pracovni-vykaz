@@ -1,0 +1,219 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pracovní výkaz</title><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#245b8c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pracovní výkaz"><link rel="apple-touch-icon" href="./icon-180.png"><style>body{font:15px system-ui;max-width:850px;margin:24px auto;padding:0 15px;color:#20252b;background:#f5f6f8}section,details{background:white;border:1px solid #d5d9df;border-radius:8px;padding:16px;margin:12px 0}label{display:inline-flex;flex-direction:column;gap:4px;margin:5px}input,select,button{font:inherit;padding:7px;border:1px solid #bbc2cb;border-radius:4px}button{cursor:pointer;background:white}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}td:last-child,th:last-child{text-align:right}h1,h2{margin:8px 0}h2{font-size:18px}.warn{color:#a33}@media print{details,button{display:none}body{background:white;margin:0}section{border:0;padding:0}td,th{padding:3px}}.insert-cell{position:relative}.insert-plus{position:absolute;bottom:-10px;left:3px;z-index:2;border:1px solid #bbc2cb;background:white;color:#394e63;border-radius:50%;width:20px;height:20px;padding:0;line-height:18px;font-size:15px;font-weight:bold}.insert-plus:hover{background:#dfebf7}.insert-plus[hidden]{display:none}@media print{.insert-plus{display:none}}.gap-note{color:#b42318;font-size:13px;font-weight:600;margin:6px 0 0;padding:4px 6px;background:#fff2f0;border-radius:4px;display:block}.gap-note.before{margin:0 0 6px}@media print{.gap-note{background:none}}.activity-missing{color:#b42318;font-size:13px;font-weight:600;margin-top:5px}.activityPrefs{columns:240px 3;column-gap:12px;margin:10px 0}.activityPrefs label{break-inside:avoid;display:flex;flex-direction:row;align-items:center;margin:0;padding:4px;gap:7px}.activityPrefs input{flex:none}.activityPrefs label span{overflow-wrap:anywhere}.activityPrefs label small{margin-left:auto;color:#687481;white-space:nowrap}.activity-controls{display:flex;gap:8px;flex-wrap:wrap}.activity-controls button{font-size:13px}@media print{#activitySettings{display:none}}select[aria-invalid="true"]{border-color:#b42318}.time-missing{font-size:12px}.all-activities-dialog{border:1px solid #bbc2cb;border-radius:8px;padding:16px;width:min(540px,85vw);max-height:80vh;color:#20252b}.all-activities-dialog::backdrop{background:#0006}.all-activities-dialog h2{display:inline-block;margin-right:12px}.all-activities-list{display:flex;flex-direction:column;gap:4px;margin-top:12px}.all-activities-list button{text-align:left;white-space:normal}.all-activities-list button[aria-current=true]{background:#dfebf7}.day-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.day-status{font-size:13px;color:#52606d}.month-table-wrap{overflow-x:auto}.month-table-wrap table{min-width:570px}.month-table-wrap button{padding:4px 7px}.month-stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.month-stats div{background:#f5f6f8;padding:10px 14px;border-radius:6px;flex:1;min-width:110px}.month-stats b{display:block;font-size:19px}.month-stats small{color:#52606d}@media print{#monthlyReport,.day-tools{display:none}}#add{display:block;margin:12px auto 0}@media print{#add{display:none}}@media(max-width:520px){body{margin:8px auto;padding:0 7px}section,details{padding:9px}#entries td,#entries th{padding:3px}#entries td:first-child select{width:100%;max-width:100%;min-width:0}#entries select.time{padding:5px 2px;max-width:75px}#entries td:last-child button{padding:5px}#activityTable{table-layout:fixed;width:100%}#activityTable th,#activityTable td{box-sizing:border-box;padding:3px}#activityTable th:nth-child(2),#activityTable th:nth-child(3){width:65px}#activityTable th:nth-child(4){width:55px;font-size:12px}#activityTable th:last-child{width:34px}#activityTable td:nth-child(4){white-space:nowrap;font-size:13px}#activityTable select.time{width:100%;min-width:0;box-sizing:border-box;font-size:13px}#activityTable .remove{width:28px;height:32px;padding:0;box-sizing:border-box;display:block;margin-left:auto}#activityTable td:first-child select{font-size:13px;box-sizing:border-box}}.save-ok{color:#167343}.save-incomplete{color:#926000}.save-error{color:#b42318;font-weight:600}</style><h1>Pracovní výkaz</h1><details open><summary>Nastavení předvyplnění</summary><label>Jméno<input id="nameDefault"></label><div id="presets"></div><button id="save">Uložit nastavení a použít</button></details><section><label>Datum<input type="date" id="date"></label><label>Jméno<input id="person"></label><p id="week"></p><label>Práce od<select class="time" id="start"></select></label><label>Práce do<select class="time" id="end"></select></label><label>Přestávka od<select class="time" id="bs"></select></label><label>Přestávka do<select class="time" id="be"></select></label><div id="extraBreaks"></div><button id="addBreak" type="button">+ Přidat přestávku</button><p>Plánovaná čistá pracovní doba (h): <b id="net"></b></p><label style="display:inline-flex;flex-direction:row;align-items:center"><input type="checkbox" id="early"> Předčasné ukončení směny zaměstnavatelem</label><div id="earlyPanel" hidden><label>Skutečný konec směny<select id="earlyEnd"></select></label><p>Skutečná čistá pracovní doba (h): <b id="actualNet"></b></p><p>Zkrácení směny (h): <b id="shortened" style="color:#17649a"></b></p></div></section><details id="activitySettings"><summary>Nastavení činností a oblíbené</summary><p>Nejčastěji vybírané činnosti jsou automaticky nahoře. Odškrtnutím činnost skryjete z nabídky.</p><div class="activity-controls"><button type="button" id="showAllActivities">Zobrazit všechny</button><button type="button" id="hideAllActivities">Skrýt všechny</button><button type="button" id="resetActivityOrder">Vynulovat četnost</button></div><p id="activityCount"></p><div id="activityPrefs" class="activityPrefs"></div></details><section><h2>Záznam činností</h2><p>Nová činnost navazuje na předchozí. Oba časy lze následně měnit nezávisle.</p><table id="activityTable"><thead><tr><th>Činnost</th><th>Od</th><th>Do</th><th>Hodiny</th><th></th></tr></thead><tbody id="entries"></tbody></table><div id="emptyGaps"></div><button id="add">+ Přidat činnost</button><p id="warning" class="warn"></p></section><section><h2>Součet podle činností</h2><table><thead><tr><th>Číslo</th><th>Činnost</th><th>Hodiny</th></tr></thead><tbody id="totals"></tbody><tfoot><tr><th colspan="2">Celkem</th><th id="total"></th></tr></tfoot></table><p>Nevykázaná pracovní doba (h): <b id="diff"></b></p><p>Práce přesčas (h): <b id="overtime"></b></p><div class="day-tools"><button onclick="print()">Tisk / PDF</button><span id="dayStatus" class="day-status" role="status"></span></div></section><section id="monthlyReport"><h2>Měsíční přehled</h2><label>Měsíc<input type="month" id="reportMonth"></label><div class="month-stats" id="monthStats"></div><div class="month-table-wrap"><table><thead><tr><th>Datum</th><th>Plán (h)</th><th>Zapsáno (h)</th><th>Přesčas (h)</th><th>Nezařazeno (h)</th><th></th></tr></thead><tbody id="monthDays"></tbody></table></div><h2>Činnosti za měsíc</h2><table><thead><tr><th>Číslo</th><th>Činnost</th><th>Hodiny</th></tr></thead><tbody id="monthActivities"></tbody></table><p class="day-status">Přehled zahrnuje pouze uložené dny. Výkazy se automaticky ukládají místně v tomto zařízení. Data se mezi zařízeními nesynchronizují.</p></section><script>
+const activities=`1|Příjem rampa
+2|PC příjem
+3|Fyzický příjem
+4a|Čekárny (bez šedých beden)
+4b|Nahazování šedých beden
+4c|Převozník (vyvážení šedých beden a čekáren z příjmu)
+4d|Propípávání palet
+4e|Zakládání celopalet (čekárny) + zakládání do vršků
+5a|Automat – doplnění
+5b|Automat – ranní kontrola
+6a|Automat – chybová kolej
+6b|Automat – zaklízení zboží na zóny
+6c|Automat – opravy automatu + sesypání beden
+6d|Automat – výtah + destohovač
+7a|Defektování spodků
+7b|Defektování vršků
+7c|Defektování LED
+7d|Defektáři – úklid výpadků, nuláky, multipicky
+8a|Vedení směny
+8b|Zástup VS
+8c|Koordinátor
+9|PAS (zelené + šedé bedny)
+10a|Expedice VO (+Aspironix)
+10b|Expedice LED
+10c|Vychystávání vršků
+10d|Vychystávání procházejícího zboží ZVPSU
+10e|Rozhazování lednic a klecí
+11|Expedice OPL
+12a|Kontrola PAS
+12b|Kontrola VO, LED
+13|Přebalování tašek PAS
+14a|Dispečer
+14b|Bednolog
+15|Pobočkáři, pípání tašek
+16|Reklamace
+17|Úklid vratek
+18|Kvalitáři
+19|Inventury
+20|Export
+21|Management
+22|Archiv
+23|Správa zón / optimalizace / logistika
+24|Úklid (max 0,25h)
+25|Zpracování ODPADU
+26|Příprava skladu (max 0,25h)
+27|Artrex
+28|Klinické studie
+29|Fakturace
+30|Školení / pohovory / schůzky
+31|Stahování prázdných palet
+32|Stahování záloh
+33|Dohledávání zboží
+34|Zdraví domů
+99|Kuřácká pauza`.split('\n').map(x=>x.split('|'));const $=id=>document.getElementById(id),fields=['start','end','bs','be'],labels=['Práce od','Práce do','Přestávka od','Přestávka do'];const timeOptions='<option value="">—</option>'+Array.from({length:96},(_,i)=>{let t=String(Math.floor(i/4)).padStart(2,"0")+":"+String(i%4*15).padStart(2,"0");return `<option value="${t}">${t}</option>`}).join("");fields.forEach(f=>$(f).innerHTML=timeOptions);let settings={};try{settings=JSON.parse(localStorage.getItem('vykazSettings'))||{}}catch{}; const defaultShifts=[{start:'06:00',end:'14:15',bs:'09:00',be:'09:30'},{start:'14:00',end:'22:15',bs:'17:30',be:'18:00'}];
+for(let p of [0,1])if(!settings[p]?.start&&!settings[p]?.end)settings[p]={...defaultShifts[p]};
+if(settings.morningParity!==0&&settings.morningParity!==1)settings.morningParity=0;
+function cycleWeek(s){return ((Math.floor((Date.parse(s+'T00:00:00Z')-Date.UTC(2026,11,7))/604800000)%2)+2)%2}
+const referenceDate=(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})();
+if(settings.cycleOffset!==0&&settings.cycleOffset!==1)settings.cycleOffset=settings.morningParity;
+const referenceParity=isoWeek(referenceDate)%2;
+const parityCorrection=cycleWeek(referenceDate)^referenceParity;
+
+$('presets').insertAdjacentHTML('beforebegin','<p>Směny se střídají každý týden i přes přelom roku. Sudý/lichý nastavuje přiřazení podle aktuálního kalendářního týdne.</p>');$('nameDefault').value=settings.name||'';for(let p of [0,1]){$('presets').insertAdjacentHTML('beforeend',`<div><b>${p?'Odpolední':'Ranní'} směna</b><label>Týden (aktuální rozvrh)<select id="parity${p}"><option value="0">Sudý</option><option value="1">Lichý</option></select></label>${fields.map((f,i)=>`<label>${labels[i]}<select class="time" id="p${p}${f}">${timeOptions}</select></label>`).join('')}</div>`);fields.forEach(f=>$('p'+p+f).value=settings[p]?.[f]||'');$('parity'+p).value=String(settings.cycleOffset^parityCorrection^p);$('parity'+p).onchange=()=>{$('parity'+(1-p)).value=String(1-Number($('parity'+p).value));}};function isoWeek(s){let d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-new Date(Date.UTC(d.getUTCFullYear(),0,1)))/86400000+1)/7)}function shift(s){return cycleWeek(s)^settings.cycleOffset}function apply(){let w=isoWeek($('date').value),p=shift($('date').value);$('week').textContent=`${w}. týden – ${w%2?'lichý':'sudý'} – ${p?'odpolední':'ranní'} směna`;$('person').value=settings.name||'';$('end').innerHTML=timeOptions;fields.forEach(f=>$(f).value=settings[p]?.[f]||'');let first=$('entries').rows[0];if(first&&!first.querySelector('select').value&&!first.querySelectorAll('.time')[1].value&&first.dataset.manualStart!=='1'){first.querySelector('.time').value=$('start').value;first.dataset.initialized=$('start').value?'1':'';delete first.dataset.nextDay;}calc()}$('save').onclick=()=>{settings={name:$('nameDefault').value,morningParity:Number($('parity0').value),cycleOffset:Number($('parity0').value)^parityCorrection};for(let p of [0,1])settings[p]=Object.fromEntries(fields.map(f=>[f,$('p'+p+f).value]));try{localStorage.setItem('vykazSettings',JSON.stringify(settings))}catch{alert('Nastavení se nepodařilo uložit do úložiště aplikace.')}apply()};let dailyMetrics={},savedDays={},activeDate='',baseline='';try{const native=typeof NativeDays!=='undefined'?NativeDays.readDays():'';savedDays=JSON.parse(native||localStorage.getItem('vykazSavedDays'))||{};if(!native&&typeof NativeDays!=='undefined'&&Object.keys(savedDays).length)NativeDays.writeDays(JSON.stringify(savedDays));}catch{}if(!savedDays||typeof savedDays!=='object'||Array.isArray(savedDays))savedDays={};let now=new Date();$('date').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');$('date').onchange=()=>switchDay($('date').value);$('early').onchange=()=>{if(!$('early').checked)$('earlyEnd').dataset.chosen='';calc()};$('earlyEnd').onchange=()=>{$('earlyEnd').dataset.chosen=$('earlyEnd').value;calc()};function addBreakRow(values=['',''],recalc=true){let d=document.createElement('div');d.innerHTML='<label>Další přestávka od<select>'+timeOptions+'</select></label><label>Další přestávka do<select>'+timeOptions+'</select></label><button type="button" aria-label="Odebrat přestávku">×</button>';d.querySelectorAll('select').forEach(s=>s.onchange=calc);d.querySelector('button').onclick=()=>{d.remove();calc()};$('extraBreaks').append(d);d.querySelectorAll('select').forEach((sel,i)=>sel.value=values[i]||'');if(recalc)calc()};$('addBreak').onclick=()=>addBreakRow();
+function breakValues(){return [[$('bs').value,$('be').value],...Array.from($('extraBreaks').children,d=>Array.from(d.querySelectorAll('select'),s=>s.value))]}
+let activityPrefs={counts:{},hidden:[]};
+try{let saved=JSON.parse(localStorage.getItem('vykazActivityPrefs'));if(saved&&typeof saved==='object'){activityPrefs.counts=saved.counts||{};activityPrefs.hidden=Array.isArray(saved.hidden)?saved.hidden:[];}}catch{}
+function sortedActivities(){return [...activities].sort((a,b)=>(Number(activityPrefs.counts[b[0]])||0)-(Number(activityPrefs.counts[a[0]])||0));}
+function activityOptions(selected='',expanded=false){return '<option value="">Vyberte činnost</option>'+sortedActivities().filter(([k])=>expanded||!activityPrefs.hidden.includes(k)||k===selected).map(([k,v])=>`<option value="${k}">${k} – ${v}${activityPrefs.hidden.includes(k)?' (skrytá)':''}</option>`).join('')+(!expanded&&activityPrefs.hidden.length?'<option value="__more__">Další… – zobrazit všechny činnosti</option>':'');}
+function openAllActivities(select){
+ const previous=select.dataset.previous||'';
+ select.value=previous;
+ const dialog=document.createElement('dialog');
+ dialog.className='all-activities-dialog';
+ const heading=document.createElement('h2');heading.textContent='Všechny činnosti';
+ const close=document.createElement('button');close.type='button';close.textContent='Zavřít';close.onclick=()=>dialog.close();
+ const list=document.createElement('div');list.className='all-activities-list';
+ for(const [k,v] of sortedActivities()){
+  const button=document.createElement('button');button.type='button';button.textContent=k+' – '+v;
+  if(k===previous)button.setAttribute('aria-current','true');
+  button.onclick=()=>{select.innerHTML=activityOptions(k,true);select.value=k;dialog.close();select.dispatchEvent(new Event('change',{bubbles:true}));select.focus();};
+  list.append(button);
+ }
+ dialog.append(heading,close,list);document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.showModal();
+}
+function saveActivityPrefs(){try{localStorage.setItem('vykazActivityPrefs',JSON.stringify(activityPrefs));}catch{}}
+function refreshActivityOptions(){for(let row of $('entries').rows){let select=row.querySelector('select'),value=select.value;select.innerHTML=activityOptions(value,select.dataset.expanded==="1");select.value=value;select.dataset.previous=value;}}
+function renderActivityPrefs(){let root=$('activityPrefs');root.replaceChildren();for(let [k,v] of activities){let label=document.createElement('label'),check=document.createElement('input'),name=document.createElement('span'),count=document.createElement('small');check.type='checkbox';check.checked=!activityPrefs.hidden.includes(k);name.textContent=k+' – '+v;count.textContent=(Number(activityPrefs.counts[k])||0)+'×';check.onchange=()=>{activityPrefs.hidden=activityPrefs.hidden.filter(x=>x!==k);if(!check.checked)activityPrefs.hidden.push(k);saveActivityPrefs();refreshActivityOptions();updateActivityCount();calc();};label.append(check,name,count);root.append(label);}updateActivityCount();}
+function updateActivityCount(){$('activityCount').textContent=activities.filter(([k])=>!activityPrefs.hidden.includes(k)).length+' z '+activities.length+' činností viditelných';}
+$('showAllActivities').onclick=()=>{activityPrefs.hidden=[];saveActivityPrefs();refreshActivityOptions();renderActivityPrefs();calc();};
+$('hideAllActivities').onclick=()=>{activityPrefs.hidden=activities.map(([k])=>k);saveActivityPrefs();refreshActivityOptions();renderActivityPrefs();calc();};
+$('resetActivityOrder').onclick=()=>{activityPrefs.counts={};saveActivityPrefs();refreshActivityOptions();renderActivityPrefs();};
+function recordActivity(k){if(!k)return;activityPrefs.counts[k]=(Number(activityPrefs.counts[k])||0)+1;saveActivityPrefs();refreshActivityOptions();renderActivityPrefs();}
+renderActivityPrefs();
+function add(after=null,activity="",end="",recalc=true){let tr=document.createElement('tr');tr.innerHTML=`<td class="insert-cell"><button class="insert-plus" hidden type="button" title="Vložit činnost mezi řádky" aria-label="Vložit činnost za tento řádek">+</button><select>${activityOptions(activity)}</select></td><td><select class="time">${timeOptions}</select></td><td><select class="time">${timeOptions}</select></td><td></td><td><button class="remove">×</button></td>`;tr.querySelector('.remove').onclick=()=>{tr.remove();calc()};tr.querySelector('.insert-plus').onclick=()=>{let p=tr.querySelector('.insert-plus');if(p.hidden||!p.dataset.from||!p.dataset.to)return;let newRow=add(tr,'',p.dataset.to,false);newRow.querySelector('.time').value=p.dataset.from;newRow.dataset.nextDay=p.dataset.nextDay;newRow.dataset.initialized='1';calc();newRow.querySelector('select').focus();};const isFirst=$('entries').rows.length===0;if(after)after.after(tr);else $('entries').append(tr);tr.querySelector('select').value=activity;tr.querySelector('select').dataset.previous=activity;tr.querySelectorAll('.time')[1].value=end;let prev=tr.previousElementSibling;let initial=prev?prev.querySelectorAll('.time')[1].value:$('start').value;
+for(let i=0;i<breakValues().length;i++){let pair=breakValues().find(([a,b])=>a===initial&&b&&a!==b);if(pair)initial=pair[1];else break;}
+tr.querySelector('.time').value=initial;if(prev&&Number(prev.dataset.absoluteEnd)>=1440)tr.dataset.nextDay='1';if(prev||initial)tr.dataset.initialized='1';tr.querySelectorAll('input,select').forEach(e=>{e.onchange=()=>{if(e===tr.querySelector('select')){
+ if(e.value==='__more__'){openAllActivities(e);return;}
+ e.dataset.previous=e.value;delete e.dataset.expanded;recordActivity(e.value);
+ e.innerHTML=activityOptions(e.dataset.previous);e.value=e.dataset.previous;
+}if(e===tr.querySelector('.time'))tr.dataset.manualStart='1';tr.dataset.initialized='1';calc()}});if(recalc)calc();return tr}$('add').onclick=()=>add();function mins(s){return s?Number(s.slice(0,2))*60+Number(s.slice(3)):NaN}function fmt(n){return Number.isFinite(n)?(n/60).toLocaleString('cs-CZ',{maximumFractionDigits:2}):'—'}function calc(){let st=mins($('start').value),en=mins($('end').value);if(en<st)en+=1440;let workEnd=$('end'),oldWorkEnd=workEnd.value;workEnd.replaceChildren(new Option('—',''));if(Number.isFinite(st)){for(let t=st+15;t<=st+960;t+=15){let v=String(Math.floor((t%1440)/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');workEnd.add(new Option(v,v));}}else{workEnd.innerHTML=timeOptions;}if(oldWorkEnd&&!Array.from(workEnd.options).some(o=>o.value===oldWorkEnd))workEnd.add(new Option(oldWorkEnd+' (mimo limit)',oldWorkEnd));workEnd.value=oldWorkEnd;function interval(a,b){a=mins(a);b=mins(b);if(Number.isFinite(st)&&a<st&&(en>=1440||a+1440<=st+960))a+=1440;if(Number.isFinite(st)&&b<st&&(en>=1440||b<a||b+1440<=st+960))b+=1440;if(b<a)b+=1440;return[a,b]}let rawBreaks=breakValues();let incomplete=rawBreaks.some(([a,b])=>Boolean(a)!==Boolean(b)||a&&(a===b||st+960<1440&&b<a));let breaks=[];for(let [a,b] of rawBreaks.filter(([a,b])=>a&&b&&a!==b&&(st+960>=1440||b>a)).map(([a,b])=>interval(a,b)).filter(([a,b])=>Number.isFinite(a+b)&&b>a).sort((x,y)=>x[0]-y[0])){let last=breaks.at(-1);if(last&&a<=last[1])last[1]=Math.max(last[1],b);else breaks.push([a,b]);}let overlap=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));let breakOverlap=(a,b)=>breaks.reduce((s,[c,d])=>s+overlap(a,b,c,d),0);let inBreak=t=>breaks.some(([a,b])=>t>=a&&t<b);let pause=breakOverlap(st,en);let net=en-st-pause;
+let early=$('early').checked,earlySelect=$('earlyEnd'),target=en;
+$('earlyPanel').hidden=!early;
+let chosenEarly=earlySelect.dataset.chosen||'';
+earlySelect.replaceChildren(new Option('Vyberte čas',''));
+if(Number.isFinite(st+en)){for(let t=st;t<en;t+=15){let v=String(Math.floor((t%1440)/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');earlySelect.add(new Option(v,String(t)));}}
+if(Array.from(earlySelect.options).some(o=>o.value===chosenEarly))earlySelect.value=chosenEarly;
+if(early&&earlySelect.value!=='')target=Number(earlySelect.value);
+let actualNet=target-st-breakOverlap(st,target);
+$('actualNet').textContent=early&&earlySelect.value!==''?fmt(actualNet):'—';
+$('shortened').textContent=early&&earlySelect.value!==''?fmt(net-actualNet):'—';
+let limit=Number.isFinite(st)?st+960:1439;let sums={},unassigned=0,ranges=[],enteredRanges=[],gapRows=[],warnings=incomplete?['Doplňte platný začátek a konec přestávky.']:[],cursor=st;if(Number.isFinite(st+en)&&en>st+960)warnings.push('Pracovní úsek přesahuje 16 hodin od začátku směny.');let first=true;const clock=n=>Number.isFinite(n)?String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'):'';for(let tr of $('entries').rows){let [from,to]=tr.querySelectorAll('.time');let selectedFrom=from.value;if(Number.isFinite(st)){from.replaceChildren(new Option('—',''));for(let t=st;t<limit;t+=15){if(inBreak(t))continue;let v=clock(t);from.add(new Option(v,v));}if(selectedFrom&&!Array.from(from.options).some(o=>o.value===selectedFrom))from.add(new Option(selectedFrom+' (neplatný)',selectedFrom));from.value=selectedFrom;}else{from.innerHTML=timeOptions;from.value=selectedFrom;}let chosen=mins(from.value);if(!from.value&&!tr.dataset.initialized&&Number.isFinite(st)){from.value=clock(st);chosen=st;}if(from.value)tr.dataset.initialized='1';if(Number.isFinite(st)&&chosen<st&&(chosen+1440<=limit||en>=1440||tr.dataset.nextDay==='1'))chosen+=1440;cursor=chosen;from.disabled=false;first=false;let old=to.value;to.replaceChildren(new Option("—", ""));if(Number.isFinite(cursor)){for(let t=cursor+15;t<=limit;t+=15){if(breaks.some(([c,d])=>t>c&&t<=d))continue;let v=clock(t);to.add(new Option(v,v));}}if(old&&!Array.from(to.options).some(opt=>opt.value===old))to.add(new Option(old+" (neplatný)",old));to.value=old;to.disabled=!Number.isFinite(cursor)||cursor>=limit;let k=tr.querySelector('select').value,a=cursor,b=mins(to.value);if(Number.isFinite(a+b)){if(b<a&&Array.from(to.options).some(o=>o.value===to.value&&!o.text.includes('neplatný')))b+=1440;if(a<st||a>=limit||b<=a||b>limit){warnings.push("Konec činnosti musí následovat po začátku.");a=b=NaN;}}else a=b=NaN;let crossing=breaks.find(([c,d])=>a<c&&b>c);if(k&&Number.isFinite(a+b)&&crossing){let [bs,be]=crossing;let originalEnd=to.value;to.value=clock(bs);if(b>be){let continuation=add(tr,k,originalEnd,false);continuation.querySelector('.time').value=clock(be);continuation.dataset.nextDay=be>=1440?'1':'0';}b=bs;}tr.dataset.absoluteStart=String(Number.isFinite(chosen)&&chosen>=st&&chosen<limit&&!inBreak(chosen)?chosen:NaN);tr.dataset.absoluteEnd=String(b);cursor=k&&Number.isFinite(a+b)?b:NaN;let n=b-a-breakOverlap(a,b);tr.cells[3].textContent=fmt(n);
+tr.cells[0].querySelector('.activity-missing')?.remove();
+tr.querySelectorAll('.time-missing').forEach(note=>note.remove());
+for(const [field,message] of [[from,'Chybí čas Od'],[to,'Chybí čas Do']]){
+ field.removeAttribute('aria-invalid');
+ if(!field.value&&(k||from.value||to.value)){
+  field.setAttribute('aria-invalid','true');
+  let note=document.createElement('div');note.className='activity-missing time-missing';note.textContent=message;field.parentElement.append(note);
+ }
+}
+
+if(Number.isFinite(n)){
+ enteredRanges.push([a,b]);
+ if(!k){unassigned+=n;let note=document.createElement('div');note.className='activity-missing';note.textContent='Není vybrána činnost';tr.cells[0].append(note);}
+}
+if(k&&Number.isFinite(n)){sums[k]=(sums[k]||0)+n;if(ranges.some(([c,d])=>overlap(a,b,c,d)>0))warnings.push('Časové intervaly se překrývají.');ranges.push([a,b]);gapRows.push({a,b,tr});if(a<st)warnings.push('Činnost mimo pracovní dobu.')}}let overtime=ranges.reduce((sum,[a,b])=>{let x=Math.max(a,en);return sum+(b>x?b-x-breakOverlap(x,b):0)},0);$('overtime').textContent=fmt(overtime);let total=Object.values(sums).reduce((a,b)=>a+b,0)+unassigned;let covered=0;for(let t=st;t<target;t+=15){if(inBreak(t))continue;if(ranges.some(([a,b])=>a<=t&&b>=t+15))covered+=15;}$('net').textContent=fmt(net);$('total').textContent=fmt(total);let missing=Math.max(0,actualNet-covered);$('diff').textContent=fmt(missing);$('diff').className=missing>0?'warn':'';
+$('entries').querySelectorAll('.gap-note').forEach(n=>n.remove());$('emptyGaps').replaceChildren();
+function showGap(a,b){
+ const note=document.createElement('div');note.className='gap-note';note.textContent=clock(a)+'–'+clock(b)+' · Chybí '+fmt(b-a)+' h';
+ const previous=gapRows.filter(r=>r.b<=a).sort((x,y)=>y.b-x.b)[0];
+ const next=gapRows.filter(r=>r.a>=b).sort((x,y)=>x.a-y.a)[0];
+ if(previous)previous.tr.cells[0].append(note);
+ else if(next){note.classList.add('before');next.tr.cells[0].prepend(note);}
+ else $('emptyGaps').append(note);
+}
+let gapStart=null;
+if(Number.isFinite(st+target)){for(let t=st;t<target;t+=15){
+ const missingQuarter=!(inBreak(t))&&!enteredRanges.some(([a,b])=>a<=t&&b>=t+15);
+ if(missingQuarter&&gapStart===null)gapStart=t;
+ if(!missingQuarter&&gapStart!==null){showGap(gapStart,t);gapStart=null;}
+}if(gapStart!==null)showGap(gapStart,target);}
+dailyMetrics={planned:Number.isFinite(net)?net:null,actual:Number.isFinite(actualNet)?actualNet:null,total,overtime,unassigned,missing:Number.isFinite(missing)?missing:null,sums:{...sums},incomplete:!Number.isFinite(st+en)||missing>0||unassigned>0||warnings.length>0||early&&earlySelect.value===''||Array.from($('entries').rows).some(row=>row.querySelector('[aria-invalid=true]'))};
+if(early&&earlySelect.value==='')warnings.push('Vyberte skutečný konec směny.');$('warning').textContent=[...new Set(warnings)].join(' ');$('add').disabled=false;for(const row of $('entries').rows){
+ const p=row.querySelector('.insert-plus'),next=row.nextElementSibling;
+ p.hidden=true;delete p.dataset.from;delete p.dataset.to;
+ if(!next)continue;
+ let a=Number(row.dataset.absoluteEnd),b=Number(next.dataset.absoluteStart);
+ if(!Number.isFinite(a+b)||b-a<15)continue;
+ for(let [bs,be] of breaks){if(a>=bs&&a<be)a=be;if(b>bs&&b<=be)b=bs;}
+ if(b-a<15)continue;
+ if(Array.from($('entries').rows).some(other=>other!==row&&other!==next&&overlap(a,b,Number(other.dataset.absoluteStart),Number(other.dataset.absoluteEnd))>0))continue;
+ p.dataset.from=clock(a);p.dataset.to=clock(b);p.dataset.nextDay=a>=1440?'1':'0';p.hidden=false;
+}$('totals').innerHTML=activities.filter(([k])=>sums[k]>0).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td>${sums[k]===undefined?'':fmt(sums[k])}</td></tr>`).join('')+(unassigned>0?`<tr class="warn"><td>—</td><td><b>Nezařazená činnost</b></td><td><b>${fmt(unassigned)}</b></td></tr>`:'')}fields.forEach(f=>{const update=()=>{if(f==='start'){}calc()};$(f).oninput=update;$(f).onchange=update});
+function snapshot(){
+ return {person:$('person').value,fields:Object.fromEntries(fields.map(f=>[f,$(f).value])),breaks:breakValues().slice(1),early:$('early').checked,earlyEnd:$('earlyEnd').dataset.chosen||'',entries:Array.from($('entries').rows,row=>{const [from,to]=row.querySelectorAll('.time');return {activity:row.querySelector('select').value,from:from.value,to:to.value,nextDay:row.dataset.nextDay||'',manualStart:row.dataset.manualStart||'',initialized:row.dataset.initialized||''};})};
+}
+function fingerprint(){return JSON.stringify(snapshot());}
+let saveFailed=false;
+function setDayStatus(){const dirty=fingerprint()!==baseline,saved=savedDays[activeDate],el=$('dayStatus');el.textContent=dirty?(saveFailed?'✗ Uložení se nezdařilo':'Ukládání změn…'):saved?(saved.metrics?.incomplete?'✓ Uloženo – neúplný výkaz':'✓ Automaticky uloženo'):'Den zatím není uložen';el.className='day-status'+(dirty?(saveFailed?' save-error':''):(saved?(saved.metrics?.incomplete?' save-incomplete':' save-ok'):''));}
+function loadDay(date){
+ saveFailed=false;activeDate=date;$('date').value=date;$('entries').replaceChildren();$('extraBreaks').replaceChildren();$('early').checked=false;$('earlyEnd').dataset.chosen='';apply();
+ const saved=savedDays[date];
+ if(saved){
+  $('person').value=saved.person||'';$('end').innerHTML=timeOptions;fields.forEach(f=>$(f).value=saved.fields?.[f]||'');
+  for(const pair of saved.breaks||[])addBreakRow(pair,false);
+  $('early').checked=!!saved.early;$('earlyEnd').dataset.chosen=saved.earlyEnd||'';
+  for(const entry of saved.entries||[]){const row=add(null,entry.activity,entry.to,false);row.querySelector('.time').value=entry.from;row.dataset.initialized=entry.initialized??'1';row.dataset.nextDay=entry.nextDay||'';row.dataset.manualStart=entry.manualStart||'';}
+ }else add(null,'','',false);
+ calc();baseline=fingerprint();setDayStatus();
+}
+function switchDay(date){
+ if(!date){$('date').value=activeDate;return;}
+ if(date===activeDate)return;
+ autoSaveDay();
+ if(fingerprint()!==baseline&&!confirm('Tento den obsahuje neuložené změny. Přejít na jiný den bez uložení?')){$('date').value=activeDate;return;}
+ loadDay(date);$('reportMonth').value=date.slice(0,7);renderMonth();
+}
+function saveDay(manual=false){
+ if(!activeDate)return false;
+ if(manual)calc();
+ const snap=snapshot();const incomplete=dailyMetrics.incomplete||!(dailyMetrics.total>0)||!(dailyMetrics.actual>0)||snap.entries.some(e=>!activities.some(([k])=>k===e.activity)||!e.from||!e.to);
+ const item={...snap,metrics:{...dailyMetrics,incomplete},savedAt:new Date().toISOString()};
+ const next={...savedDays,[activeDate]:item};
+ try{const json=JSON.stringify(next);if(typeof NativeDays!=='undefined'&&!NativeDays.writeDays(json))throw new Error('Native save failed');if(typeof NativeDays==='undefined')localStorage.setItem('vykazSavedDays',json);else try{localStorage.setItem('vykazSavedDays',json)}catch{}}catch{saveFailed=true;setDayStatus();if(manual)alert('Den se nepodařilo uložit. Zápis do úložiště aplikace selhal nebo je úložiště plné.');return false;}
+ saveFailed=false;savedDays=next;baseline=fingerprint();setDayStatus();if(manual)$('reportMonth').value=activeDate.slice(0,7);renderMonth();return true;
+}
+function autoSaveDay(){
+ if(!activeDate||fingerprint()===baseline)return false;
+ return saveDay();
+}
+
+function renderMonth(){
+ const month=$('reportMonth').value;
+ const days=Object.entries(savedDays).filter(([date])=>date.startsWith(month+'-')).sort(([a],[b])=>a.localeCompare(b));
+ const stats={planned:0,total:0,overtime:0,unassigned:0};const sums={};
+ for(const [,day] of days){const m=day.metrics||{};for(const key of Object.keys(stats))stats[key]+=Number(m[key])||0;for(const [k,n] of Object.entries(m.sums||{}))sums[k]=(sums[k]||0)+n;}
+ $('monthStats').replaceChildren();
+ for(const [label,value] of [['Uložené dny',days.length],['Plán (h)',fmt(stats.planned)],['Zapsáno (h)',fmt(stats.total)],['Přesčas (h)',fmt(stats.overtime)],['Nezařazeno (h)',fmt(stats.unassigned)]]){const box=document.createElement('div'),name=document.createElement('small'),number=document.createElement('b');name.textContent=label;number.textContent=value;if(label==='Nezařazeno (h)'&&stats.unassigned>0)number.className='warn';box.append(name,number);$('monthStats').append(box);}
+ const body=$('monthDays');body.replaceChildren();
+ for(const [date,day] of days){const row=document.createElement('tr'),m=day.metrics||{};for(const value of [date.split('-').reverse().join('.')+(m.incomplete?' *':''),...['planned','total','overtime','unassigned'].map(k=>fmt(m[k]))]){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}const cell=document.createElement('td'),button=document.createElement('button');button.type='button';button.textContent='Otevřít';button.onclick=()=>switchDay(date);cell.append(button);row.append(cell);body.append(row);}
+ if(!days.length){const row=body.insertRow();const cell=row.insertCell();cell.colSpan=6;cell.textContent='V tomto měsíci nejsou uložené žádné dny.';}
+ const output=$('monthActivities');output.replaceChildren();
+ for(const [k,v] of [...activities.filter(([k])=>sums[k]>0),...(stats.unassigned>0?[['—','Nezařazená činnost']]:[])]){const row=output.insertRow();if(k==='—')row.className='warn';for(const value of [k,v,fmt(k==='—'?stats.unassigned:sums[k])])row.insertCell().textContent=value;}
+ if(days.some(([,d])=>d.metrics?.incomplete)){const row=body.insertRow(),cell=row.insertCell();cell.colSpan=6;cell.className='warn';cell.textContent='* Neúplný výkaz – zkontrolujte chybějící hodiny nebo údaje.';}
+}
+$('reportMonth').onchange=renderMonth;
+function onDayEdit(){if(activeDate){autoSaveDay();setDayStatus();}}
+document.addEventListener('input',event=>{if(event.target===$('person'))onDayEdit();else if(activeDate)setDayStatus();});
+document.addEventListener('change',onDayEdit);
+document.addEventListener('click',onDayEdit);
+window.addEventListener('pagehide',autoSaveDay);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autoSaveDay();});
+loadDay($('date').value);$('reportMonth').value=activeDate.slice(0,7);renderMonth();
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error);}
+</script></html>
